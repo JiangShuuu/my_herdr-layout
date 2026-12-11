@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "overlay": { "kind": "window", "key": "agent-handoff", "width": 680, "height": 700 },
+  "palette": [{ "title": "交接給其他 agent", "command": "mod.open", "args": { "name": "agent-handoff" }, "words": "handoff agy claude review 交接" }]
+}

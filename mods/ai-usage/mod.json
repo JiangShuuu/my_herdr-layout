@@ -1,0 +1,4 @@
+{
+  "place": "none",
+  "palette": [{ "title": "AI 用量", "command": "mod.open", "args": { "name": "ai-usage" }, "words": "ai usage claude codex 用量 額度" }]
+}

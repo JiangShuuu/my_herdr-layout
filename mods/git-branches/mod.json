@@ -1,0 +1,5 @@
+{
+  "place": "right",
+  "size": 260,
+  "palette": [{ "title": "Git 分支", "command": "mod.open", "args": { "name": "git-branches" }, "words": "git branch 分支" }]
+}

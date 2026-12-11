@@ -1,0 +1,35 @@
+# 這個資料夾是 Herdr app 的設定目錄（~/.config/herdr-app），大部分檔案由 Herdr 自己產生或覆寫。
+# 所以採白名單：預設全部忽略，只收「my-main 版面框架」需要的檔案。
+/*
+!/.gitignore
+!/README.md
+!/setup.sh
+!/keys.json
+!/settings.json
+
+# 版面：只收自己的 my-main（main / terminals / win98 是 Herdr 內建的，每次啟動會重寫）
+!/layouts/
+/layouts/*
+!/layouts/my-main.json
+
+# mod：只收自己寫的（其他都是 Herdr 內建）
+!/mods/
+/mods/*
+!/mods/my-side/
+!/mods/my-tabs/
+!/mods/right-tabs/
+!/mods/git-branches/
+!/mods/git-scm/
+!/mods/git-diff/
+!/mods/git-discard/
+!/mods/ai-usage/
+!/mods/ai-usage-mini/
+!/mods/agent-handoff/
+
+# Herdr 在每個 mod 資料夾裡自動寫的檔案
+/mods/**/gpui-kit.d.ts
+/mods/**/herdr.d.ts
+/mods/**/jsconfig.json
+/mods/**/*.error
+
+# 每台電腦自己的設定與筆記（不進 repo）：AGENTS.local.md、git-scm.local.json、layouts/.state/ 都已被上面的 /* 忽略
