@@ -37,6 +37,9 @@ git pull            # 拿其他電腦的改動（Herdr 會即時套用）
 git add -A && git commit -m "..." && git push
 ```
 
+`setup.sh` 用 HTTPS 拉取（公開 repo 不用登入）。要從那台電腦推送，改用 SSH：
+`git remote set-url origin git@github.com:JiangShuuu/my_herdr-layout.git`
+
 ## 每台電腦各自設定（不在 repo 裡）
 
 - **AI 用量**：需要在 Herdr 安裝 Agent Usage（usagebar）外掛；`ai-usage` 會自動找 `~/.config/herdr/plugins/*/usagebar-*/bin/usagebar`。Claude 的 5 小時／7 天額度要把 `~/.claude/settings.json` 的 statusLine 設成 usagebar 的 `bin/run-statusline.sh`；Antigravity 要在 agy 裡用 `/statusline` 設成 `usagebar antigravity-statusline`，且在 agy 對話過（資料保留 4 小時）。
