@@ -66,6 +66,8 @@ export default class GitPanel extends View {
     this.reloadRepos(cx);
     cx.timer.every(LIST_POLL, (cx) => { if (window()?.visible !== false) this.reloadRepos(cx); });
     cx.timer.every(DETAIL_POLL, (cx) => { if (window()?.visible !== false) this.refreshDetail(cx); });
+    // 換 space 時跟著換 repo。不能在 render 裡做：render 的 cx 不能拿來跑背景工作
+    cx.timer.every(400, (cx) => this.followSpace(cx));
   }
 
   // ---------- 資料 ----------
@@ -131,8 +133,8 @@ export default class GitPanel extends View {
   refreshDetail(cx) {
     const repo = this.repo();
     if (!repo) return;
-    if (this.loadingDetail) { this.detailAgain = true; return; }
-    this.loadingDetail = true;
+    if (this.loadingDetail && Date.now() - this.loadingDetail < 30000) { this.detailAgain = true; return; }
+    const token = this.loadingDetail = Date.now();
     cx.spawn(async (cx) => {
       try {
         const st = await loadStatus(repo);
@@ -144,10 +146,12 @@ export default class GitPanel extends View {
           this.times = Object.fromEntries(paths.map((p, i) => [p, ts[i]]));
           setShared("git.count", st.staged.length + new Set([...st.unstaged, ...st.untracked, ...st.conflicts].map((f) => f.path)).size);
         }
+      } catch (e) {
+        if (keyOf(repo) === this.selected) this.st = { error: String(e?.message ?? e) };
       } finally {
-        this.loadingDetail = false;
+        if (this.loadingDetail === token) { this.loadingDetail = 0; this.manual = false; }
         cx.notify();
-        if (this.detailAgain) { this.detailAgain = false; this.refreshDetail(cx); }
+        if (this.detailAgain && !this.loadingDetail) { this.detailAgain = false; this.refreshDetail(cx); }
       }
     });
   }
@@ -515,7 +519,9 @@ export default class GitPanel extends View {
     return v_flex().px(10).pt(10).pb(4).gap(6)
       .child(h_flex().gap(6).items_center()
         .child(div().flex_1().min_w(0).truncate().text_size(13).font_semibold().text_color(t.foreground).child(repo.name))
-        .child(this.iconButton(t, "gp-refresh", ICON("refresh"), "重新整理", (cx) => { this.refreshOne(repo, cx); }, { spin: this.loadingDetail && !st }))
+        // 只有自己按的重新整理（或第一次讀取）才轉圈，背景輪詢不轉，免得每 6 秒閃一下
+        .child(this.iconButton(t, "gp-refresh", ICON("refresh"), "重新整理", (cx) => { this.manual = true; this.refreshOne(repo, cx); },
+          { spin: !!this.loadingDetail && (this.manual || !st) }))
         .child(this.iconButton(t, "gp-pull", ICON("arrow-down"), behind ? `pull（落後 ${behind}）` : "pull", (cx) => this.pull(cx, repo),
           { spin: !!this.running[keyOf(repo)], label: behind ? String(behind) : null, disabled: !upstream }))
         .child(this.iconButton(t, "gp-push", ICON("arrow-up"), pushTip, (cx) => this.startPush(cx),
@@ -689,7 +695,6 @@ export default class GitPanel extends View {
 
   render(cx) {
     const t = theme();
-    this.followSpace(cx);
     const repo = this.repo();
     const st = repo ? this.st : null;
     const q = repo ? this.quick[keyOf(repo)] : null;
