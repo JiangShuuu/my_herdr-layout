@@ -465,23 +465,13 @@
           "size": {
             "weight": 1
           },
-          "active": "git-branches",
+          "active": "git",
           "children": [
             {
               "type": "block",
-              "id": "git-branches",
+              "id": "git",
               "content": {
-                "mod": "git-branches",
-                "props": {
-                  "tabbed": true
-                }
-              }
-            },
-            {
-              "type": "block",
-              "id": "git-scm",
-              "content": {
-                "mod": "git-scm",
+                "mod": "git-panel",
                 "props": {
                   "tabbed": true
                 }

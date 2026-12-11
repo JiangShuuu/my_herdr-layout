@@ -1,0 +1,4 @@
+{
+  "place": "none",
+  "palette": [{ "title": "Git", "command": "mod.open", "args": { "name": "git-panel" }, "words": "git branch commit push 分支 變更" }]
+}

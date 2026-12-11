@@ -12,9 +12,10 @@ Herdr 自己產生的檔案、內建的版面和 mod、每台電腦的狀態都�
 | `layouts/my-main.json` | 版面：左側欄、中間分頁與終端機、右側工具欄 |
 | `mods/my-side/` | 左側欄（從內建 `sheet-side` 複製）：每個 space 底下列出 tab；關閉的 tab 只是「收起」，結束的 tab 留下記錄，按垃圾桶才真的移除；左下角有命令面板按鈕 |
 | `mods/my-tabs/` | 上方分頁列（從內建 `sheet-tabs` 複製）：× 和 cmd-w 改成收起，不顯示收起的 tab |
-| `mods/right-tabs/` | 右欄分頁列：Git 分支／變更／AI 用量，可收合成窄軌（cmd-alt-b） |
-| `mods/git-branches/` | 每個 space 的 git 分支、領先／落後、未提交數，pull 與捨棄 |
-| `mods/git-scm/`、`mods/git-diff/`、`mods/git-discard/` | 「變更」分頁：逐檔暫存、commit、push、diff、捨棄 |
+| `mods/right-tabs/` | 右欄分頁列：Git／AI 用量，可收合成窄軌（cmd-alt-b） |
+| `mods/git-panel/` | 右欄「Git」：各 space 的 repo 清單（分支、同步狀態、pull），點 repo 看改動、暫存、捨棄、commit、push |
+| `mods/git-switch/` | 切換分支對話框（顯示每個分支和遠端的同步狀態，可建立新分支） |
+| `mods/git-diff/` | 點檔案時開的 diff 窗格 |
 | `mods/ai-usage/`、`mods/ai-usage-mini/` | AI 工具用量（右欄＋左下角） |
 | `mods/agent-handoff/` | 命令面板「交接給其他 agent」 |
 | `keys.json` | 快捷鍵（cmd-w 收起 tab、cmd-alt-b 收合右欄…） |

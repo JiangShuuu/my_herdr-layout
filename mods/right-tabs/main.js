@@ -10,8 +10,7 @@ const STACK = "right-tools-stack";
 const RAIL = 44;
 const DEFAULT_WIDTH = 260;
 const TABS = [
-  { id: "git-branches", label: "Git 分支", icon: "mods/workspace-chrome/git-branch.svg" },
-  { id: "git-scm", label: "變更", icon: "mods/workspace-chrome/git-compare.svg" },
+  { id: "git", label: "Git", icon: "mods/workspace-chrome/git-branch.svg" },
   { id: "ai-usage", label: "AI 用量", icon: "mods/right-tabs/gauge.svg" },
 ];
 
@@ -69,7 +68,7 @@ export default class RightTabs extends View {
   }
 
   label(tab) {
-    const n = tab.id === "git-scm" ? shared("git-scm.count") : null;
+    const n = tab.id === "git" ? shared("git.count") : null;
     return n ? `${tab.label} ${n}` : tab.label;
   }
 
@@ -91,7 +90,7 @@ export default class RightTabs extends View {
         .child(this.toggleButton(t, true))
         .child(div().h(6))
         .children(TABS.map((tab) => {
-          const n = tab.id === "git-scm" ? shared("git-scm.count") : null;
+          const n = tab.id === "git" ? shared("git.count") : null;
           return h_flex().id(`rail-${tab.id}`).relative().size(30).flex_none().items_center().justify_center().rounded(7)
             .text_color(t.muted).hover((s) => s.bg(t.hover).text_color(t.foreground)).cursor_pointer()
             .tooltip(this.label(tab))

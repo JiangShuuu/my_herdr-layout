@@ -18,10 +18,9 @@
 !/mods/my-side/
 !/mods/my-tabs/
 !/mods/right-tabs/
-!/mods/git-branches/
-!/mods/git-scm/
+!/mods/git-panel/
 !/mods/git-diff/
-!/mods/git-discard/
+!/mods/git-switch/
 !/mods/ai-usage/
 !/mods/ai-usage-mini/
 !/mods/agent-handoff/

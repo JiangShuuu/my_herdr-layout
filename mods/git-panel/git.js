@@ -1,4 +1,4 @@
-// git-scm 用的 git 指令與解析。所有讀取都加 --no-optional-locks，不搶 .git/index.lock
+// git-panel 用的 git 指令與解析。所有讀取都加 --no-optional-locks，不搶 .git/index.lock
 import { exec, spaces, panes, home } from "herdr";
 
 export const join = (a, b) => (a.endsWith("/") ? a + b : `${a}/${b}`);
@@ -13,7 +13,8 @@ export async function git(repo, args, timeout = 30000) {
   }
 }
 
-// ---- 找 repo（和 git-branches 同一套規則）----
+// ---- 找 repo ----
+// 每個 space 看它所有終端機目前所在的目錄：在 repo 裡就列那個 repo，並且一律往下一層找子 repo。
 async function topLevel(cwd, on) {
   try {
     const r = await exec("git", ["rev-parse", "--show-toplevel"], { cwd, on, timeout: 5000 });
@@ -162,4 +163,23 @@ export async function mtimes(repo, paths) {
     const lines = r.stdout.split("\n");
     return paths.map((_p, i) => (lines[i] ? Number(lines[i]) * 1000 : null));
   } catch { return paths.map(() => null); }
+}
+
+// ---- 清單用的輕量狀態：分支、領先／落後、改過的已追蹤檔案數（不掃未追蹤的檔案，比較快）----
+export async function quickStatus(repo) {
+  const r = await git(repo, ["--no-optional-locks", "status", "--porcelain=v2", "--branch", "--untracked-files=no"], 8000);
+  if (!r.ok) return null;
+  const info = { branch: null, upstream: null, ahead: 0, behind: 0, dirty: 0, detached: false };
+  for (const line of r.out.split("\n")) {
+    if (line.startsWith("# branch.head ")) {
+      const head = line.slice(14).trim();
+      info.detached = head === "(detached)";
+      info.branch = info.detached ? null : head;
+    } else if (line.startsWith("# branch.upstream ")) info.upstream = line.slice(18).trim();
+    else if (line.startsWith("# branch.ab ")) {
+      const m = line.match(/\+(\d+) -(\d+)/);
+      if (m) { info.ahead = Number(m[1]); info.behind = Number(m[2]); }
+    } else if (/^[12u] /.test(line)) info.dirty += 1;
+  }
+  return info;
 }

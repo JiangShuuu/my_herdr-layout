@@ -1,4 +1,4 @@
-// git-scm 點檔案時開的 diff 窗格。讀 shared("git-diff.target")：
+// git-panel 點檔案時開的 diff 窗格。讀 shared("git-diff.target")：
 // { repo, machine, name, path, orig, mode: "staged" | "unstaged" | "untracked", at }
 // 同一個 tab 只有一個，換檔案時直接換內容。
 import { View, div } from "gpui-kit";
@@ -15,7 +15,7 @@ export default class GitDiff extends View {
     if (checking()) return;
     const target = shared("git-diff.target");
     if (target) this.load(target, cx);
-    // 窗格已經開著時，git-scm 換檔案會送 git-diff.show
+    // 窗格已經開著時，git-panel 換檔案會送 git-diff.show
     cx.spawn(async (cx) => {
       for (;;) {
         const c = await nextCommand();
